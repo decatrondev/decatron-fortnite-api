@@ -460,6 +460,7 @@ public static class SpriteDefinitionReader
         ["Cheat"] = SpriteThemes.Cheat,
         ["CheatMaster"] = SpriteThemes.Cheat,
         ["Quack"] = SpriteThemes.Quack,
+        ["I"] = "Infinite",
     };
 
     /// <summary>Mapea a un theme de la spec; si no lo reconoce, devuelve el token crudo (decisión del usuario).</summary>
@@ -484,7 +485,10 @@ public static class SpriteDefinitionReader
 
         // "Boss Sprite" -> "Boss"; "Gold Boss Sprite" -> ya viene del base, pero por las dudas:
         n = n.Replace(" Sprite", "", StringComparison.OrdinalIgnoreCase).Trim();
-        return n.Length == 0 ? itemNameOrStem : n;
+        n = n.Length == 0 ? itemNameOrStem : n;
+
+        // El juego renombró a Peely como "Peeky Peely" en 44.00; se mantiene el nombre (y los ids) de siempre.
+        return n.Equals("Peeky Peely", StringComparison.OrdinalIgnoreCase) ? "Peely" : n;
     }
 
     private static string? StripEnum(string? v)
@@ -547,7 +551,7 @@ public static class SpriteDefinitionReader
                 return null;
             }
 
-            var decoded = texture.Decode(ETexturePlatform.DesktopMobile);
+            var decoded = texture.Decode(new CUE4Parse_Conversion.Options.ExportOptions());
             if (decoded is null)
             {
                 note = "decode nulo";
@@ -555,7 +559,7 @@ public static class SpriteDefinitionReader
             }
 
             var outFile = Path.Combine(layout.TexturesDirectory, id + ".png");
-            File.WriteAllBytes(outFile, decoded.Encode(ETextureFormat.Png, saveHdrAsHdr: false, out _));
+            File.WriteAllBytes(outFile, decoded.Encode(new CUE4Parse_Conversion.Options.ExportOptions(textureFormat: ETextureFormat.Png), out _));
             return id + ".png";
         }
         catch (Exception ex)

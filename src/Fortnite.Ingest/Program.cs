@@ -102,6 +102,13 @@ var result = SpriteDefinitionReader.Run(provider, options, layout, Log);
 
 // Si el .usmap no corresponde al build instalado, los assets se leen sin ItemName/Rarity/Icon y
 // el catálogo sale con basura. Se corta ANTES de escribir en data/ o en la base.
+if (result.Raw.Count == 0 || result.Catalog.Count == 0)
+{
+    Log("ABORTADO: no se leyó ningún sprite. Revisá claves AES (principal y dinámicas), el .usmap y la versión de CUE4Parse. " +
+        "No se escribió nada en data/ ni en la base.");
+    return 4;
+}
+
 var withoutIcon = result.Raw.Count(r => r.TextureFile is null);
 if (result.Raw.Count > 0 && withoutIcon * 5 > result.Raw.Count)
 {

@@ -59,7 +59,7 @@ public static class SpriteTextureExtractor
                     continue;
                 }
 
-                var decoded = texture.Decode(ETexturePlatform.DesktopMobile);
+                var decoded = texture.Decode(new CUE4Parse_Conversion.Options.ExportOptions());
                 if (decoded is null)
                 {
                     log($"  decode nulo: {path}");
@@ -70,7 +70,7 @@ public static class SpriteTextureExtractor
                 var id = SpriteId.From(character, info.Theme);
                 var outFile = Path.Combine(layout.TexturesDirectory, id + ".png");
 
-                var png = decoded.Encode(ETextureFormat.Png, saveHdrAsHdr: false, out _);
+                var png = decoded.Encode(new CUE4Parse_Conversion.Options.ExportOptions(textureFormat: ETextureFormat.Png), out _);
                 File.WriteAllBytes(outFile, png);
 
                 results.Add(new RawSprite

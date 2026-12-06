@@ -31,6 +31,7 @@ public static partial class FortniteGgSync
         ["41"] = "Runners",
         ["42"] = "Override",
         ["43"] = "C7 MS",
+        ["44"] = "C8 S1",
     };
 
     private static readonly IReadOnlyDictionary<string, string> ThemeByVariant = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -49,6 +50,8 @@ public static partial class FortniteGgSync
         ["tricktreat"] = "TrickTreat",
         ["cursed"] = "Cursed",
         ["jeweled"] = "Jeweled",
+        ["i"] = "Infinite",
+        ["specialevent"] = "SpecialEvent",
     };
 
     /// <summary>
